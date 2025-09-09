@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora con Python</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libertinus+Keyboard&display=swap" rel="stylesheet">
+  
+</head>
+<body>
+     <div class="titulo-container">
+    <p>Proyecto de Juan</p> </div>
+       
+    <div class="calculadora-container">
+       
+     
+        <h1 class="titulo-calculadora">Calculadora</h1>
+        <form id="calculadora-form" action="/calcular" method="post">
+            <input type="number" name="numero1" placeholder="Número 1" required>
+            <br>
+            <input type="number" name="numero2" placeholder="Número 2" required>
+            <br>
+            <select class="select" name="operacion">
+                <option value="suma">Suma (+)</option>
+                <option value="resta">Resta (-)</option>
+                <option value="multiplicacion">Multiplicación (*)</option>
+                <option value="division">División (/)</option>
+            </select>
+            <br>
+            <button class="button" type="submit">Calcular</button>
+        </form>
+
+        <hr>
+
+        <div id="resultado-container">
+            <h2>Resultado:</h2>
+            <p id="resultado"></p>
+        </div>
+    </div>
+
+    <div class="aside1-container"><h1>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Laboriosam,
+  laudantium. Eum minus totam consectetur ad incidunt! Expedita, sit
+  aspernatur, perferendis officia distinctio nulla quasi, quam sint vero
+  voluptatum eius doloremque. Lorem ipsum dolor sit amet consectetur
+  adipisicing elit. Repudiandae, dignissimos a! Accusamus asperiores,
+  debitis, voluptatem sapiente at esse est reiciendis ut voluptatibus!
+  Similique, nam iusto.</h1></div>
+     <div class="aside2-container"><h1>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Laboriosam,
+  laudantium. Eum minus totam consectetur ad incidunt! Expedita, sit
+  aspernatur, perferendis officia distinctio nulla quasi, quam sint vero
+  voluptatum eius doloremque. Lorem ipsum dolor sit amet consectetur
+  adipisicing elit. Repudiandae, dignissimos a! Accusamus asperiores,
+  debitis, voluptatem sapiente at esse est reiciendis ut voluptatibus!
+  Similique, nam iusto.</h1></div>
+    
+
+    <div class="footer-container"><h1>footer</h1></div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

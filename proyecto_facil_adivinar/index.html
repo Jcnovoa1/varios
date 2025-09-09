@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adivina el Número</title>
+    <!--
+        Aquí se enlaza el CSS externo.
+        El archivo 'style.css' debe estar en la misma carpeta que este 'index.html'
+        (y tu 'app.py' debe estar configurado para servir archivos estáticos desde esa carpeta).
+        'url_for('static', filename='style.css')' le dice a Flask que genere la URL correcta
+        para el archivo 'style.css' en el directorio de archivos estáticos.
+    -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="contenedor-juego">
+        <h1>Adivina el Número</h1>
+
+        <!--
+            Muestra el mensaje actual del juego (pista, felicitación o error).
+            '{{ mensaje }}' es una expresión de Jinja2 que Flask reemplazará
+            con el valor de la variable 'mensaje' que le pasa app.py.
+        -->
+        <p class="mensaje">{{ mensaje }}</p>
+
+        <!--
+            Muestra el número de intentos.
+            '{{ intentos }}' es otra expresión de Jinja2.
+        -->
+        <p>Intentos: {{ intentos }}</p>
+
+        <!--
+            Formulario para que el usuario ingrese su adivinanza.
+            action="/" indica que los datos se enviarán a la misma ruta principal.
+            method="post" indica que los datos se enviarán de forma segura en el cuerpo de la solicitud HTTP.
+        -->
+        <form action="/" method="post">
+            <div class="input-group">
+                <!--
+                    Campo de entrada para el número.
+                    name="adivinanza" es crucial para que Flask pueda acceder a este valor
+                    usando request.form['adivinanza'].
+                    placeholder es el texto que se muestra antes de que el usuario escriba.
+                    required hace que el campo sea obligatorio.
+                    min y max añaden validación básica en el navegador.
+                    {% if juego_terminado %}disabled{% endif %} es una condición de Jinja2:
+                    Si la variable 'juego_terminado' es True, se añade el atributo 'disabled'
+                    al input, inhabilitándolo.
+                -->
+                <input type="number" name="adivinanza" placeholder="Tu número" required min="1" max="100" {% if juego_terminado %}disabled{% endif %}>
+            </div>
+            <!--
+                Botón para enviar la adivinanza.
+                type="submit" envía el formulario.
+                {% if juego_terminado %}disabled{% endif %} inhabilita el botón si el juego ha terminado.
+            -->
+            <button type="submit" {% if juego_terminado %}disabled{% endif %}>Adivinar</button>
+        </form>
+
+        <!--
+            Bloque condicional de Jinja2:
+            Este formulario para reiniciar el juego solo se mostrará si la variable
+            'juego_terminado' es True (es decir, el usuario ya adivinó el número).
+        -->
+        {% if juego_terminado %}
+            <!--
+                Formulario para el botón de reiniciar.
+                action="/reiniciar" envía la solicitud a la ruta '/reiniciar' en app.py.
+                method="get" es adecuado para una acción de reinicio simple.
+            -->
+            <form action="/reiniciar" method="get">
+                <button type="submit" class="reiniciar-btn">Jugar de Nuevo</button>
+            </form>
+        {% endif %}
+    </div>
+</body>
+</html>
